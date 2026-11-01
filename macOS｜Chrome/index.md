@@ -11,7 +11,7 @@ updated: "2026-10-31"
 
 ClaudeやChatGPTの拡張機能でブラウザを操作すると、画面上部に「このブラウザのデバッグを開始しました」と表示されることがあります。
 
-![alt text](image.png)
+![Chrome上部の通知：「ChatGPT」がこのブラウザのデバッグを開始しました](image.png)
 
 これを無効化する設定はありません。（`chrome://settings/` および `chrome://flags/`）
 
@@ -42,7 +42,7 @@ open -b com.google.Chrome --args --silent-debugger-extension-api
 
 <details><summary>ショートカットを作成してDockに追加する</summary>
 
-![alt text](image-12.png)
+![macOSのショートカット「Chrome」の設定例。「シェルスクリプトを実行」に上記の起動コマンドを入力し、シェルにzshを選択](image-12.png)
 
 </details>
 
@@ -56,7 +56,7 @@ open -b com.google.Chrome --args --silent-debugger-extension-api
 
 Chromeにインストールを強制された拡張機能はデバックバナーが非表示になります。
 
-![alt text](image-13.png)
+![Chromeの拡張機能一覧。ChatGPTとClaudeに組織管理のアイコンが付き、上部に「お使いのブラウザは組織によって管理されています」と表示](image-13.png)
 
 しかし、以下のデメリットがあります。
 
@@ -75,9 +75,9 @@ Chromeの管理ポリシーの [`ExtensionInstallForcelist`](https://chromeenter
 2. 目的のアプリまたは拡張機能を検索して選択します。
 3. URLを確認します。IDはURLの末尾にある長い文字列です。
 
-[![alt text](image-10.png)](https://chromewebstore.google.com/detail/chatgpt/hehggadaopoacecdllhhajmbjkdcmajg)
+[![Chrome ウェブストアでChatGPT拡張機能を開く。URL末尾の拡張機能IDは hehggadaopoacecdllhhajmbjkdcmajg](image-10.png)](https://chromewebstore.google.com/detail/chatgpt/hehggadaopoacecdllhhajmbjkdcmajg)
 
-[![alt text](image-9.png)](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn)
+[![Chrome ウェブストアでClaude拡張機能を開く。URL末尾の拡張機能IDは fcoeoabgfenejglbffodgkkbkcdhcgfn](image-9.png)](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn)
 
 ### 構成プロファイルを作成する
 
@@ -156,7 +156,7 @@ Chromeの管理ポリシーの [`ExtensionInstallForcelist`](https://chromeenter
 
 `chrome://policy` にアクセスし「ポリシーを再読み込み」をクリックします。
 
-![alt text](image-11.png)
+![Chromeのポリシー画面。左上の「ポリシーを再読み込み」ボタンで設定を再読み込み](image-11.png)
 
 </details>
 
