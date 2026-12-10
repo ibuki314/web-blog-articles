@@ -1,0 +1,9 @@
+{
+  "author": "a18019",
+  "minAppVersion": "1.1.0",
+  "name": "Prettier - Formatter",
+  "version": "0.1.0",
+  "id": "prettier-formatter",
+  "description": "Format all Markdown notes with a fixed two-pass Prettier command.",
+  "isDesktopOnly": false
+}

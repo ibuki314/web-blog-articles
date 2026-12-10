@@ -1,0 +1,15 @@
+{
+  "translucency": true,
+  "accentColor": "#fcb827",
+  "interfaceFontFamily": "",
+  "textFontFamily": "",
+  "monospaceFontFamily": "",
+  "baseFontSizeAction": false,
+  "showViewHeader": true,
+  "nativeMenus": true,
+  "cssTheme": "web-blog",
+  "showRibbon": false,
+  "theme": "system",
+  "enabledCssSnippets": [],
+  "floatingNavigation": true
+}

@@ -1,0 +1,429 @@
+/*
+ * web-blog — Obsidian theme matching the blog's article page.
+ * Sources:
+ *   src/app/globals.css                         (color tokens, fonts, line heights)
+ *   src/app/articles/[slug]/markdown.module.css (article body)
+ *   material-theme-darker (shiki)               (code block colors)
+ */
+
+/* ============================== tokens ============================== */
+
+body {
+  --font-text-theme: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --font-interface-theme: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --font-monospace-theme: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --font-text-size: 18px;
+  --file-line-width: 46.5rem;
+  --bold-weight: 700;
+
+  /* headings: page title (H1) = text-4xl, H2 = text-3xl, H3 = text-2xl */
+  --inline-title-size: 36px;
+  --inline-title-weight: 700;
+  --inline-title-line-height: 1.333;
+  --h1-size: 36px;
+  --h1-weight: 700;
+  --h1-line-height: 1.333;
+  --h2-size: 30px;
+  --h2-weight: 700;
+  --h2-line-height: 1.4;
+  --h3-size: 24px;
+  --h3-weight: 700;
+  --h3-line-height: 1.583;
+  --h4-size: 1em;
+  --h5-size: 1em;
+  --h6-size: 1em;
+  --h4-weight: 700;
+  --h5-weight: 700;
+  --h6-weight: 700;
+
+  --p-spacing: 18px;
+  --heading-spacing: 3em;
+  --list-spacing: 0.5em;
+  --list-marker-color: var(--text-faint);
+
+  --link-color: var(--text-normal);
+  --link-color-hover: var(--text-normal);
+  --link-external-color: var(--text-normal);
+  --link-external-color-hover: var(--text-normal);
+  --link-decoration: underline;
+  --link-decoration-hover: underline;
+  --link-decoration-thickness: 1px;
+  --link-external-decoration: underline;
+  --link-external-decoration-hover: underline;
+
+  --hr-color: var(--background-modifier-border);
+  --hr-thickness: 1px;
+
+  --blockquote-border-thickness: 0;
+  --blockquote-background-color: var(--blog-bg-tertiary);
+  --blockquote-color: var(--text-normal);
+
+  --table-border-width: 0;
+  --table-header-background: transparent;
+  --table-header-background-hover: transparent;
+  --table-header-weight: 700;
+  --table-header-size: 14px;
+  --table-text-size: 14px;
+
+  /* code blocks: material-theme-darker in both modes */
+  --code-size: 16px;
+  --code-radius: 0;
+  --code-background: #212121;
+  --code-normal: #eeffff;
+  --code-comment: #545454;
+  --code-function: #82aaff;
+  --code-important: #f78c6c;
+  --code-keyword: #c792ea;
+  --code-operator: #89ddff;
+  --code-property: #b2ccd6;
+  --code-punctuation: #89ddff;
+  --code-string: #c3e88d;
+  --code-tag: #f07178;
+  --code-value: #f78c6c;
+
+  --callout-blend-mode: normal;
+}
+
+.theme-light {
+  --blog-bg-primary: #fafafa;
+  --blog-bg-secondary: #fff;
+  --blog-bg-tertiary: #f2f2f2;
+  --blog-fg-primary: #171717;
+  --blog-fg-secondary: #4d4d4d;
+  --blog-fg-tertiary: #666;
+  --blog-border: #ebebeb;
+
+  --blog-tip-bg: #e5fbf5;
+  --blog-tip-fg: #067a6e;
+  --blog-important-bg: #f9f0fe;
+  --blog-important-fg: #7820bc;
+  --blog-warning-bg: #fff4d6;
+  --blog-warning-fg: #a35200;
+  --blog-caution-bg: #fdebeb;
+  --blog-caution-fg: #cb2a2f;
+
+  --blog-quote-icon: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 14' xmlns='http://www.w3.org/2000/svg' fill='%234d4d4d'%3E%3Cpath d='M6 8V14H0V6C0 2.68629 2.68629 0 6 0V3C4.34315 3 3 4.34315 3 6V8H6Z M16 8V14H10V6C10 2.68629 12.6863 0 16 0V3C14.3431 3 13 4.34315 13 6V8H16Z'/%3E%3C/svg%3E");
+
+  --background-primary: var(--blog-bg-primary);
+  --background-primary-alt: var(--blog-bg-tertiary);
+  --background-secondary: var(--blog-bg-tertiary);
+  --background-secondary-alt: var(--blog-border);
+  --background-modifier-border: var(--blog-border);
+  --text-normal: var(--blog-fg-primary);
+  --text-muted: var(--blog-fg-secondary);
+  --text-faint: var(--blog-fg-tertiary);
+}
+
+.theme-dark {
+  --blog-bg-primary: #171717;
+  --blog-bg-secondary: #212121;
+  --blog-bg-tertiary: #2b2b2b;
+  --blog-fg-primary: #ededed;
+  --blog-fg-secondary: #c4c4c4;
+  --blog-fg-tertiary: #a3a3a3;
+  --blog-border: #404040;
+
+  --blog-tip-bg: #12352e;
+  --blog-tip-fg: #79e2c5;
+  --blog-important-bg: #30203f;
+  --blog-important-fg: #d8a6ff;
+  --blog-warning-bg: #382b12;
+  --blog-warning-fg: #f5cd75;
+  --blog-caution-bg: #3d2024;
+  --blog-caution-fg: #ff9b9f;
+
+  --blog-quote-icon: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 14' xmlns='http://www.w3.org/2000/svg' fill='%23c4c4c4'%3E%3Cpath d='M6 8V14H0V6C0 2.68629 2.68629 0 6 0V3C4.34315 3 3 4.34315 3 6V8H6Z M16 8V14H10V6C10 2.68629 12.6863 0 16 0V3C14.3431 3 13 4.34315 13 6V8H16Z'/%3E%3C/svg%3E");
+
+  --background-primary: var(--blog-bg-primary);
+  --background-primary-alt: var(--blog-bg-secondary);
+  --background-secondary: var(--blog-bg-secondary);
+  --background-secondary-alt: var(--blog-bg-tertiary);
+  --background-modifier-border: var(--blog-border);
+  --text-normal: var(--blog-fg-primary);
+  --text-muted: var(--blog-fg-secondary);
+  --text-faint: var(--blog-fg-tertiary);
+}
+
+/* ============================== base text ============================== */
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+.markdown-source-view.mod-cm6 .cm-scroller,
+.markdown-preview-view {
+  --line-height-normal: 2;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+/* links: body text color + thin tertiary underline */
+.markdown-rendered a,
+.cm-s-obsidian span.cm-link,
+.cm-s-obsidian span.cm-hmd-internal-link,
+.cm-s-obsidian span.cm-url {
+  text-decoration-color: var(--text-faint);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.cm-s-obsidian span.cm-link .cm-underline,
+.cm-s-obsidian span.cm-hmd-internal-link .cm-underline {
+  text-decoration-color: var(--text-faint);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.markdown-rendered .external-link,
+.markdown-source-view .external-link {
+  padding-right: 0;
+  background-image: none;
+}
+
+.markdown-rendered del,
+.cm-s-obsidian span.cm-strikethrough {
+  text-decoration: line-through var(--text-faint) 1px;
+}
+
+/* ============================== headings ============================== */
+
+.markdown-rendered :is(h2, h3) {
+  margin-bottom: 9px;
+}
+
+.markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-2, .HyperMD-header-3) {
+  padding-top: 1.5em;
+}
+
+/* ============================== inline code / kbd ============================== */
+
+.markdown-rendered :not(pre) > code,
+.markdown-rendered kbd,
+.cm-s-obsidian span.cm-inline-code:not(.cm-formatting) {
+  padding: 0.25ex 0.5ch;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  color: var(--text-normal);
+  font-size: max(13px, 0.8em);
+  line-height: 1;
+}
+
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code {
+  background: var(--blog-bg-tertiary);
+}
+
+.markdown-rendered kbd {
+  background: var(--blog-bg-secondary);
+  box-shadow: 0 1px var(--background-modifier-border);
+}
+
+/* ============================== code blocks ============================== */
+
+.markdown-rendered pre {
+  padding: 24px;
+  line-height: 1.5;
+  font-variant-ligatures: none;
+}
+
+.markdown-rendered pre code {
+  color: var(--code-normal);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock {
+  padding-inline: 24px;
+  color: var(--code-normal);
+  line-height: 1.5;
+  font-variant-ligatures: none;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-begin {
+  padding-top: 12px;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock-end {
+  padding-bottom: 12px;
+}
+
+.markdown-source-view.mod-cm6 .code-block-flair {
+  color: var(--blog-fg-tertiary);
+}
+
+.cm-s-obsidian .HyperMD-codeblock .cm-comment,
+.markdown-rendered pre .token.comment {
+  font-style: italic;
+}
+
+/* ============================== lists ============================== */
+
+.markdown-rendered ul > li::marker {
+  color: var(--text-faint);
+}
+
+/* ============================== hr ============================== */
+
+.markdown-rendered hr {
+  margin-block: 96px;
+}
+
+/* ============================== blockquote ============================== */
+
+.markdown-rendered blockquote {
+  padding: 1em 1em 1em 3em;
+  border: 0;
+  background: var(--blog-quote-icon) 1em 1em / 14px auto no-repeat, var(--blog-bg-tertiary);
+  font-size: 16px;
+  line-height: 2;
+}
+
+/* live preview: each quoted line is its own .cm-line */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
+  padding-inline: 3em 1em;
+  background-color: var(--blog-bg-tertiary);
+  font-size: 16px;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote::before {
+  display: none;
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote:not(.HyperMD-quote + .HyperMD-quote) {
+  padding-top: 1em;
+  background: var(--blog-quote-icon) 1em 1em / 14px auto no-repeat, var(--blog-bg-tertiary);
+}
+
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote:not(:has(+ .HyperMD-quote)) {
+  padding-bottom: 1em;
+}
+
+/* ============================== callouts (= blog alerts) ============================== */
+
+.callout:is(
+    [data-callout="note"],
+    [data-callout="tip"],
+    [data-callout="important"],
+    [data-callout="warning"],
+    [data-callout="caution"]
+  ) {
+  --callout-padding: 1em 1em 1em 3em;
+  --callout-radius: 0;
+  --callout-border-width: 0;
+  position: relative;
+  background: var(--blog-callout-bg);
+  color: var(--blog-callout-fg);
+  font-size: 16px;
+  line-height: 2;
+
+  &::before {
+    position: absolute;
+    top: 1em;
+    left: 1em;
+    width: 1.25em;
+    height: 2em;
+    background-color: currentColor;
+    content: "";
+    mask: var(--blog-callout-icon) center / contain no-repeat;
+  }
+
+  /* the blog drops the [!TYPE] line, so hide Obsidian's title row */
+  > .callout-title {
+    display: none;
+  }
+
+  > .callout-content {
+    padding: 0;
+
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.callout[data-callout="note"] {
+  --blog-callout-bg: var(--blog-bg-tertiary);
+  --blog-callout-fg: var(--text-normal);
+  --blog-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='48 -912 864 864'%3E%3Cpath d='M444-288h72v-240h-72v240Zm61.5-322.29q10.5-10.29 10.5-25.5t-10.29-25.71q-10.29-10.5-25.5-10.5t-25.71 10.29q-10.5 10.29-10.5 25.5t10.29 25.71q10.29 10.5 25.5 10.5t25.71-10.29ZM480.28-96Q401-96 331-126t-122.5-82.5Q156-261 126-330.96t-30-149.5Q96-560 126-629.5q30-69.5 82.5-122T330.96-834q69.96-30 149.5-30t149.04 30q69.5 30 122 82.5T834-629.28q30 69.73 30 149Q864-401 834-331t-82.5 122.5Q699-156 629.28-126q-69.73 30-149 30Zm-.28-72q130 0 221-91t91-221q0-130-91-221t-221-91q-130 0-221 91t-91 221q0 130 91 221t221 91Zm0-312Z'/%3E%3C/svg%3E");
+}
+
+.callout[data-callout="tip"] {
+  --blog-callout-bg: var(--blog-tip-bg);
+  --blog-callout-fg: var(--blog-tip-fg);
+  --blog-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='48 -912 864 864'%3E%3Cpath d='M429-117.15Q408-138.3 408-168h144q0 30-21.21 51t-51 21Q450-96 429-117.15ZM336-216v-72h288v72H336Zm-15-120q-62-38-95.5-102.5T192-576q0-120 84-204t204-84q120 0 204 84t84 204q0 73-33.5 137.5T639-336H321Zm23-72h272q38-31 59-75t21-93q0-90.33-62.77-153.16-62.77-62.84-153-62.84Q390-792 327-729.16 264-666.33 264-576q0 49 21 93t59 75Zm136 0Z'/%3E%3C/svg%3E");
+}
+
+.callout[data-callout="important"] {
+  --blog-callout-bg: var(--blog-important-bg);
+  --blog-callout-fg: var(--blog-important-fg);
+  --blog-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='48 -912 864 864'%3E%3Cpath d='M479.79-360q15.21 0 25.71-10.29t10.5-25.5q0-15.21-10.29-25.71t-25.5-10.5q-15.21 0-25.71 10.29t-10.5 25.5q0 15.21 10.29 25.71t25.5 10.5ZM444-480h72v-264h-72v264ZM96-96v-696q0-29.7 21.15-50.85Q138.3-864 168-864h624q29.7 0 50.85 21.15Q864-821.7 864-792v480q0 29.7-21.15 50.85Q821.7-240 792-240H240L96-96Zm114-216h582v-480H168v522l42-42Zm-42 0v-480 480Z'/%3E%3C/svg%3E");
+}
+
+.callout[data-callout="warning"] {
+  --blog-callout-bg: var(--blog-warning-bg);
+  --blog-callout-fg: var(--blog-warning-fg);
+  --blog-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='48 -912 864 864'%3E%3Cpath d='m48-144 432-720 432 720H48Zm127-72h610L480-724 175-216Zm330.5-58.29q10.5-10.29 10.5-25.5t-10.29-25.71q-10.29-10.5-25.5-10.5t-25.71 10.29q-10.5 10.29-10.5 25.5t10.29 25.71q10.29 10.5 25.5 10.5t25.71-10.29ZM444-384h72v-192h-72v192Zm36-86Z'/%3E%3C/svg%3E");
+}
+
+.callout[data-callout="caution"] {
+  --blog-callout-bg: var(--blog-caution-bg);
+  --blog-callout-fg: var(--blog-caution-fg);
+  --blog-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='48 -912 864 864'%3E%3Cpath d='M480-300q15 0 25.5-10.5T516-336q0-15-10.5-25.5T480-372q-15 0-25.5 10.5T444-336q0 15 10.5 25.5T480-300Zm-36-132h72v-240h-72v240ZM341-144 144-342v-277l197-197h278l197 197v278L618-144H341Zm30-72h218l155-155v-218L588-744H371L216-589v218l155 155Zm109-264Z'/%3E%3C/svg%3E");
+}
+
+/* ============================== tables ============================== */
+
+.markdown-rendered table,
+.markdown-source-view.mod-cm6 table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 24px;
+
+  th,
+  td {
+    padding: 12px 10px;
+    border: 0;
+    white-space: nowrap;
+  }
+
+  thead {
+    border-bottom: 1px solid var(--text-faint);
+  }
+
+  tr + tr {
+    border-top: 1px solid var(--background-modifier-border);
+  }
+}
+
+/* ============================== details ============================== */
+
+.markdown-rendered details {
+  overflow: hidden;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  background: var(--blog-bg-secondary);
+  font-size: 16px;
+  line-height: 2;
+
+  > :not(summary) {
+    margin-inline: 16px;
+  }
+
+  > :last-child {
+    margin-bottom: 16px;
+  }
+
+  &[open] > summary {
+    margin-bottom: 16px;
+    background: var(--blog-bg-tertiary);
+  }
+
+  > summary {
+    padding: 12px 16px;
+    cursor: pointer;
+  }
+}

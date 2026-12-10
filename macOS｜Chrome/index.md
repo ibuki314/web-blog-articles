@@ -28,9 +28,7 @@ https://github.com/chromium/chromium/blob/main/chrome/browser/extensions/api/deb
 
 ## 方法1: Chrome を `--silent-debugger-extension-api` で起動する
 
-Chromeをターミナルから `--silent-debugger-extension-api` をつけて起動することで拡張機能のデバックバナーが非表示になります。
-
-ただし、Chromeを終了するとリセットされるのに加えて、すべての拡張機能に対してバナーが非表示になります。
+Chromeをターミナルから `--silent-debugger-extension-api` をつけて起動することで拡張機能のデバックバナーが非表示になります。ただし、Chromeを終了するとリセットされるのに加えて、すべての拡張機能に対してバナーが非表示になります。
 
 Chromeを終了しターミナルから以下で再度開いてください。
 
