@@ -1,17 +1,17 @@
 ---
 draft: false
-slug: "chrome-debug-alert"
-description: "ChromeでClaudeやChatGPTの拡張機能が表示する「このブラウザのデバッグを開始しました」を非表示にする方法を解説します。起動オプションと管理ポリシーによる設定手順、それぞれの注意点を紹介します。"
-tag: ["Chrome", "macOS", "Claude", "ChatGPT"]
-published: "2026-10-31"
-updated: "2026-10-31"
+slug: 'chrome-debug-alert'
+description: 'ChromeでClaudeやChatGPTの拡張機能が表示する「このブラウザのデバッグを開始しました」を非表示にする方法を解説します。起動オプションと管理ポリシーによる設定手順、それぞれの注意点を紹介します。'
+tag: ['Chrome', 'macOS', 'Claude', 'ChatGPT']
+published: '2026-10-31'
+updated: '2026-10-31'
 ---
 
 # 「Claude / ChatGPT」がこのブラウザのデバッグを開始しました、を非表示にする
 
 ClaudeやChatGPTの拡張機能でブラウザを操作すると、画面上部に「このブラウザのデバッグを開始しました」と表示されることがあります。
 
-![Chrome上部の通知：「ChatGPT」がこのブラウザのデバッグを開始しました](image.png)
+![Chrome上部の通知：「ChatGPT」がこのブラウザのデバッグを開始しました|744](image.png)
 
 これを無効化する設定はありません。（`chrome://settings/` および `chrome://flags/`）
 
